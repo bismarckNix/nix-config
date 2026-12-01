@@ -15,7 +15,7 @@
       modesetting.enable = true;
       powerManagement.enable = true;
       package = config.boot.kernelPackages.nvidiaPackages.latest;
-      nvidiaPersistenced = true;
+      nvidiaPersistenced = false;
     };
 
     i2c.enable = true;
