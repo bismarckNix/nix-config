@@ -17,20 +17,10 @@ let
   });
 in
 {
-  services = {
-    avahi = {
-      enable = true;
-      nssmdns4 = true;
-      openFirewall = true;
-    };
-
-    printing = {
-      enable = true;
-      drivers = [ hplipWithPluginPatched ];
-    };
+  services.printing = {
+    enable = true;
+    drivers = [ hplipWithPluginPatched ];
   };
 
-  systemd.services.avahi-daemon.serviceConfig.ExecStartPre =
-    "+/run/current-system/sw/bin/rm -f /run/avahi-daemon/pid";
   environment.systemPackages = [ hplipPatched ];
 }
