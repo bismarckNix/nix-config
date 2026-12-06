@@ -37,8 +37,6 @@ in {
     };
   };
 
-  services.searx.environmentFile = config.sops.templates."searx.env".path;
-
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [ config.sops.templates."nm-wifi.env".path ];
     profiles = lib.mapAttrs (_: n: {

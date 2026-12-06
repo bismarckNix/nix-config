@@ -10,6 +10,7 @@
     ./net.nix
     ./nh.nix
     ./nix.nix
+    ./printing.nix
     ./sddm.nix
     ./searxng.nix
     ./security.nix
@@ -19,6 +20,7 @@
     ./timezone.nix
     ./user.nix
     ./wms.nix
+    ./x11.nix
     ./xdg.nix
     ./zapret.nix
   ];
