@@ -2,7 +2,7 @@
   sddm-lancer = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "sddm-lancer";
     version = "2.1.0";
-    src = ../sddm-lancer;
+    src = ../../src/sddm/lancer;
     dontBuild = true;
     installPhase = ''
       mkdir -p $out/share/sddm/themes

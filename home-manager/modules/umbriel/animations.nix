@@ -1,5 +1,5 @@
 { config, ... }: {
-  xdg.configFile."umbriel/shaders".source = ./community-shaders;
+  xdg.configFile."umbriel/shaders".source = ../../../src/umbriel/community-shaders;
 	programs.umbriel.settings = {
     include = {
       files = [

@@ -2,7 +2,7 @@
   noctalia-modern-minimal-ui-theme = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "noctalia-modern-minimal-ui-theme";
     version = "1.0.0";
-    src = ./noctalia-modern-minimal-ui;
+    src = ../../../src/noctalia/noctalia-modern-minimal-ui;
     dontBuild = true;
     installPhase = ''
       mkdir -p $out/share/sounds

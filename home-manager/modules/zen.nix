@@ -34,7 +34,7 @@
 
       AutofillAddressEnabled = true;
       AutofillCreditCardEnabled = false;
-      Certificates.Install = [ "${../../certs/caddy-root.crt}" ];
+      Certificates.Install = [ "${../../src/certs/caddy-root.crt}" ];
       DisableAppUpdate = true;
       DisableFeedbackCommands = true;
       DisableFirefoxStudies = true;
@@ -218,25 +218,25 @@
           searxng = {
             name = "SearXNG";
             urls = [{ template = "https://127.0.0.1:8888/search?q={searchTerms}"; }];
-            icon = ../../pictures/searxng.svg;
+            icon = ../../src/assets/scalable/searxng.svg;
             definedAliases = [ "@sx" ];
           };
           brave = {
             name = "Brave";
             urls = [{ template = "https://search.brave.com/search?q={searchTerms}"; }];
-            icon = ../../pictures/brave.svg;
+            icon = ../../src/assets/scalable/brave.svg;
             definedAliases = ["@brave"];
           };
           mynixos = {
             name = "My NixOS";
             urls = [{ template = "https://mynixos.com/search?q={searchTerms}"; }];
-            icon = ../../pictures/nixos.svg;
+            icon = ../../src/assets/scalable/nixos.svg;
             definedAliases = ["@nix"];
           };
           github = {
             name = "GitHub Search";
             urls = [{ template = "https://github.com/search?q={searchTerms}"; }];
-            icon = ../../pictures/github.svg;
+            icon = ../../src/assets/scalable/github.svg;
             definedAliases = ["@gh"];
           };
         };

@@ -1,11 +1,9 @@
 { pkgs, stateVersion, hostname, ... }: {
   imports = [
+    ./modules
     ./hardware-configuration.nix
     ./local-packages.nix
-    ../../nixos/systemd-boot.nix
-    ../../nixos/packages.nix
-    ../../nixos/nvidia.nix
-    ../../nixos/modules
+    ../../nixos
   ];
 
   environment.systemPackages = [ pkgs.home-manager ];

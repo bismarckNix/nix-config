@@ -16,7 +16,7 @@
     ./lazydocker.nix
     ./lazygit.nix
     ./navi.nix
-    ./programs.nix
+    ./other.nix
     ./starship.nix
     ./themes.nix
     ./tldr.nix

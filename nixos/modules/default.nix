@@ -10,7 +10,7 @@
     ./net.nix
     ./nh.nix
     ./nix.nix
-    ./sddm-lancer.nix
+    ./sddm.nix
     ./searxng.nix
     ./security.nix
     ./services.nix

@@ -1,13 +1,9 @@
 { pkgs, stateVersion, hostname, ... }: {
   imports = [
+    ./modules
     ./hardware-configuration.nix
     ./local-packages.nix
-    ../../nixos/lanzaboote.nix
-    ../../nixos/packages.nix
-    ../../nixos/modules
-    ../../nixos/intel.nix
-    ../../nixos/fingerprint.nix
-    ../../nixos/thinkpad-leds.nix
+    ../../nixos
   ];
 
   environment.systemPackages = [ pkgs.home-manager ];

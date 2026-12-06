@@ -14,7 +14,7 @@
       @import url("file://${config.xdg.configHome}/gtk-3.0/nemo-theme.css");
     '';
     gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
-    gtk4.extraCss = builtins.readFile ../../css/gtk4-catppuccin-macchiato.css;
+    gtk4.extraCss = builtins.readFile ../../src/css/gtk4-catppuccin-macchiato.css;
   };
   qt = {
     enable = true;
@@ -30,7 +30,7 @@
     };
   };
 
-  xdg.configFile."gtk-3.0/nemo-theme.css".source = ../../css/nemo-catppuccin-macchiato.css;
+  xdg.configFile."gtk-3.0/nemo-theme.css".source = ../../src/css/nemo-catppuccin-macchiato.css;
 
   home.pointerCursor = {
     enable = true;

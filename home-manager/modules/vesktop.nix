@@ -33,10 +33,6 @@
 
         enabledThemes = [ "noctalia-material.theme.css" ];
       };
-
-      themes = {
-        "NotAnotherAnimeTheme.theme" = ../../css/NotAnotherAnimeTheme.theme.css;
-      };
     };
   };
 }

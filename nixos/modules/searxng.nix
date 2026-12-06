@@ -84,7 +84,7 @@
       pki {
         ca local {
           root {
-            cert ${../../certs/caddy-root.crt}
+            cert ${../../src/certs/caddy-root.crt}
             key ${config.sops.secrets.caddy_root_key.path}
           }
         }

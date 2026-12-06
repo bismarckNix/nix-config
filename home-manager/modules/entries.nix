@@ -1,6 +1,6 @@
 { config, pkgs, ... }: {
   xdg.dataFile = {
-    "icons/lazyvim.svg".source = ../../pictures/lazyvim.svg;
+    "icons/lazyvim.svg".source = ../../src/assets/scalable/lazyvim.svg;
   };
 
   xdg.desktopEntries = {
