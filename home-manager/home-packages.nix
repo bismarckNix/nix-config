@@ -46,13 +46,6 @@ in
     loupe
     picard
     vlc
-    (inputs.riff.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      installPhase =
-        builtins.replaceStrings
-          [ "--add-flags $out/share/riff/package.json" ]
-          [ "--add-flags $out/share/riff" ]
-          old.installPhase;
-    }))
 
     # Community
     ayugram-desktop
@@ -60,6 +53,13 @@ in
     pear-desktop
     telegram-desktop
     tutanota-desktop
+    (inputs.riff.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      installPhase =
+        builtins.replaceStrings
+          [ "--add-flags $out/share/riff/package.json" ]
+          [ "--add-flags $out/share/riff" ]
+          old.installPhase;
+    }))
 
     # Development
     gcc
