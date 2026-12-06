@@ -364,12 +364,11 @@
       };
       wallpaper = {
         default = {
-          path = "~/nix-config/pictures/nixos-wallpaper.png";
+          path = "${../../../src/assets/wallpapers/nixos-wallpaper.png}";
         };
-        directory = "/home/bismarck/Pictures/Wallpapers";
         favorite = {
           palette_source = "wallpaper";
-          path = "~/nix-config/pictures/nixos-wallpaper.png";
+          path = "${../../../src/assets/wallpapers/nixos-wallpaper.png}";
           theme_mode = "dark";
           wallpaper_scheme = "m3-fruit-salad";
         };
@@ -409,7 +408,7 @@
           capsule_padding = 2;
         };
         launcher = {
-          custom_image = "~/nix-config/pictures/nixos.svg";
+          custom_image = "${../../../src/assets/scalable/nixos.svg}";
           custom_image_colorize = true;
           scale = 1.25;
           actions = {
