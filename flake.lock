@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796230580,
-        "narHash": "sha256-SbxMf2CY7V1DInz46shP/db/hfQNFTOpy7QYr58LbBY=",
+        "lastModified": 1796571122,
+        "narHash": "sha256-E2Wiylg5KuWMvhUTNaZ9dZvIXVfDQwR22R6NgbuKIZ0=",
         "ref": "refs/heads/master",
-        "rev": "d5c1e37739be824fbba2e7f6b354071bda8874f1",
-        "revCount": 96,
+        "rev": "024fb83c9e490cee82283bb48613e483f1d17862",
+        "revCount": 97,
         "type": "git",
         "url": "file:///home/bismarck/flakes/artcraft-flake"
       },
@@ -617,11 +617,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796568936,
-        "narHash": "sha256-LO3bdTkYoobpBi8wHfd1E2jRE1mKudRMS1UMzmpHfOU=",
+        "lastModified": 1796569807,
+        "narHash": "sha256-zeM2wGwdN8ldoism5W5HOrfOgTRooOueS35VmCdrR0k=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "b8c5bfd4a9a19a3689c7689d8bce0c45736ec7b2",
+        "rev": "2ef6eb885bdfbce23e16f7294572ab3d02ecb6b9",
         "type": "github"
       },
       "original": {
