@@ -40,13 +40,24 @@ in
     tor-browser
 
     # Media
+    ffmpeg
     kew
+    kid3-qt
     loupe
+    picard
     vlc
+    (inputs.riff.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      installPhase =
+        builtins.replaceStrings
+          [ "--add-flags $out/share/riff/package.json" ]
+          [ "--add-flags $out/share/riff" ]
+          old.installPhase;
+    }))
 
     # Community
     ayugram-desktop
     discordo
+    pear-desktop
     telegram-desktop
     tutanota-desktop
 
@@ -60,11 +71,12 @@ in
     uv
     vscodium
 
-    #Creative
+    # Creative
     ardour
     darktable
     gimp3
     inkscape
+    kdePackages.kdenlive
     (pkgs.symlinkJoin {
       name = "krita-wayland";
       paths = [ pkgs.krita ];
@@ -74,7 +86,6 @@ in
           --set-default QT_QPA_PLATFORM wayland
       '';
     })
-    kdePackages.kdenlive
     lmms-full
 
     # Productivity
@@ -91,12 +102,9 @@ in
     duf
     dust
     entr
-    ffmpeg
     fd
     ghgrab
-    kid3-qt
     pastel
-    picard
     ripgrep
     sd
     sops
@@ -146,15 +154,7 @@ in
     # Other
     keepassxc
     nicotine-plus
-    pear-desktop
     smassh
-    (inputs.riff.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      installPhase =
-        builtins.replaceStrings
-          [ "--add-flags $out/share/riff/package.json" ]
-          [ "--add-flags $out/share/riff" ]
-          old.installPhase;
-    }))
   ];
 
   nixpkgs.overlays = [
