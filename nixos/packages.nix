@@ -1,4 +1,11 @@
-{ inputs, options, pkgs, user, ... }: {
+{
+  inputs,
+  options,
+  pkgs,
+  user,
+  ...
+}:
+{
   programs = {
     appimage = {
       enable = true;

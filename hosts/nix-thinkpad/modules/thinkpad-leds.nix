@@ -1,4 +1,5 @@
-{ pkgs, ... }: let
+{ pkgs, ... }:
+let
   ledSync = pkgs.writeShellScript "led-sync" ''
     set_led() { echo "$2" > "/sys/class/leds/$1/brightness"; }
 
@@ -17,7 +18,8 @@
       esac
     done
   '';
-in {
+in
+{
   services.udev.extraRules = ''
     ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="platform::*mute", \
       ATTR{trigger}="none", \

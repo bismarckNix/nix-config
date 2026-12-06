@@ -84,37 +84,65 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, lazyvim, ... }@inputs: let
-  system = "x86_64-linux";
-  homeStateVersion = "26.05";
-  user = "bismarck";
-  hosts = [
-    { hostname = "nixos"; stateVersion = "26.05"; }
-    { hostname = "nix-thinkpad"; stateVersion = "26.05"; }
-  ];
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      lazyvim,
+      ...
+    }@inputs:
+    let
+      system = "x86_64-linux";
+      homeStateVersion = "26.05";
+      user = "bismarck";
+      hosts = [
+        {
+          hostname = "nixos";
+          stateVersion = "26.05";
+        }
+        {
+          hostname = "nix-thinkpad";
+          stateVersion = "26.05";
+        }
+      ];
 
-  makeSystem = { hostname, stateVersion }: nixpkgs.lib.nixosSystem {
-    inherit system;
-    specialArgs = {
-      inherit inputs stateVersion hostname user;
-    };
+      makeSystem =
+        { hostname, stateVersion }:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit
+              inputs
+              stateVersion
+              hostname
+              user
+              ;
+          };
 
-    modules = [ ./hosts/${hostname}/configuration.nix ];
-  }; in {
-    nixosConfigurations = nixpkgs.lib.foldl' (configs: host:
-      configs // {
-        "${host.hostname}" = makeSystem {
-          inherit (host) hostname stateVersion;
+          modules = [ ./hosts/${hostname}/configuration.nix ];
         };
-      }) {} hosts;
+    in
+    {
+      nixosConfigurations = nixpkgs.lib.foldl' (
+        configs: host:
+        configs
+        // {
+          "${host.hostname}" = makeSystem {
+            inherit (host) hostname stateVersion;
+          };
+        }
+      ) { } hosts;
 
-    homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
-      pkgs = nixpkgs.legacyPackages.${system};
-      extraSpecialArgs = {
-        inherit inputs homeStateVersion user;
+      homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        extraSpecialArgs = {
+          inherit inputs homeStateVersion user;
+        };
+
+        modules = [ ./home-manager/home.nix ];
       };
 
-      modules = [ ./home-manager/home.nix ];
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
     };
-  };
 }

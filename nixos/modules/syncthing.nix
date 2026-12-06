@@ -1,4 +1,10 @@
-{ config, pkgs, user, ... }: {
+{
+  config,
+  pkgs,
+  user,
+  ...
+}:
+{
   services.syncthing = {
     enable = true;
     inherit user;
@@ -27,43 +33,56 @@
       folders = {
         "vault" = {
           path = "/home/${user}/.synced-vault";
-          devices = [ "nixos" "nix-thinkpad" "A024" "RMX3636" ];
+          devices = [
+            "nixos"
+            "nix-thinkpad"
+            "A024"
+            "RMX3636"
+          ];
           type = "sendreceive";
           fsWatcherEnabled = true;
-            fsWatcherDelayS = 10;
-            versioning = {
-              type = "staggered";
-              params = {
-                cleanInterval = "3600";
-                maxAge = "15768000";
+          fsWatcherDelayS = 10;
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "15768000";
             };
           };
         };
         "projects" = {
           path = "/home/${user}/Projects";
-          devices = [ "nixos" "nix-thinkpad" ];
+          devices = [
+            "nixos"
+            "nix-thinkpad"
+          ];
           type = "sendreceive";
           fsWatcherEnabled = true;
-            fsWatcherDelayS = 10;
-            versioning = {
-              type = "staggered";
-              params = {
-                cleanInterval = "3600";
-                maxAge = "15768000";
+          fsWatcherDelayS = 10;
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "15768000";
             };
           };
         };
         "music" = {
           path = "/home/${user}/Music";
-          devices = [ "nixos" "nix-thinkpad" "A024" "RMX3636" ];
+          devices = [
+            "nixos"
+            "nix-thinkpad"
+            "A024"
+            "RMX3636"
+          ];
           type = "sendreceive";
           fsWatcherEnabled = true;
-            fsWatcherDelayS = 10;
-            versioning = {
-              type = "staggered";
-              params = {
-                cleanInterval = "3600";
-                maxAge = "15768000";
+          fsWatcherDelayS = 10;
+          versioning = {
+            type = "staggered";
+            params = {
+              cleanInterval = "3600";
+              maxAge = "15768000";
             };
           };
         };

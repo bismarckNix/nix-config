@@ -1,13 +1,15 @@
 { pkgs, ... }: {
   programs.vesktop = {
     enable = true;
-    package = pkgs.vesktop.overrideAttrs (final: prev: {
-      nativeBuildInputs = (prev.nativeBuildInputs or []) ++ [ pkgs.makeWrapper ];
-      postFixup = (prev.postFixup or "") + ''
-        wrapProgram $out/bin/vesktop \
-          --add-flags "--disable-features=WebRtcAllowInputVolumeAdjustment --proxy-server=http://127.0.0.1:7890"
-      '';
-    });
+    package = pkgs.vesktop.overrideAttrs (
+      final: prev: {
+        nativeBuildInputs = (prev.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+        postFixup = (prev.postFixup or "") + ''
+          wrapProgram $out/bin/vesktop \
+            --add-flags "--disable-features=WebRtcAllowInputVolumeAdjustment --proxy-server=http://127.0.0.1:7890"
+        '';
+      }
+    );
     mutableSettings = true;
     settings = {
       arRPC = true;

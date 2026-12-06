@@ -50,19 +50,56 @@
       };
 
       engines = [
-        { name = "brave";          disabled = true; weight = 2.0; max_page = 2; }
-        { name = "duckduckgo";     disabled = false; weight = 1.5; }
-        { name = "wikipedia";      disabled = false; }
-        { name = "wikidata";       disabled = false; }
-        { name = "mwmbl";          disabled = false; weight = 0.5; }
+        {
+          name = "brave";
+          disabled = true;
+          weight = 2.0;
+          max_page = 2;
+        }
+        {
+          name = "duckduckgo";
+          disabled = false;
+          weight = 1.5;
+        }
+        {
+          name = "wikipedia";
+          disabled = false;
+        }
+        {
+          name = "wikidata";
+          disabled = false;
+        }
+        {
+          name = "mwmbl";
+          disabled = false;
+          weight = 0.5;
+        }
 
-        { name = "nixos wiki";        disabled = false; }
-        { name = "arch linux wiki";   disabled = false; }
-        { name = "github";            disabled = false; }
-        { name = "stackoverflow";     disabled = false; }
-        { name = "mdn";               disabled = false; }
+        {
+          name = "nixos wiki";
+          disabled = false;
+        }
+        {
+          name = "arch linux wiki";
+          disabled = false;
+        }
+        {
+          name = "github";
+          disabled = false;
+        }
+        {
+          name = "stackoverflow";
+          disabled = false;
+        }
+        {
+          name = "mdn";
+          disabled = false;
+        }
 
-        { name = "google cse";        disabled = true; }
+        {
+          name = "google cse";
+          disabled = true;
+        }
       ];
 
       faviconsSettings = {

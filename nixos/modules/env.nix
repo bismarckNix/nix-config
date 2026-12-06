@@ -1,11 +1,15 @@
 { pkgs, ... }: {
   environment = {
-    pathsToLink = [ "/lib/lv2" "/lib/ladspa" "/lib/clap" ];
+    pathsToLink = [
+      "/lib/lv2"
+      "/lib/ladspa"
+      "/lib/clap"
+    ];
 
     variables = {
-      LV2_PATH    = "/run/current-system/sw/lib/lv2";
+      LV2_PATH = "/run/current-system/sw/lib/lv2";
       LADSPA_PATH = "/run/current-system/sw/lib/ladspa";
-      CLAP_PATH   = "/run/current-system/sw/lib/clap";
+      CLAP_PATH = "/run/current-system/sw/lib/clap";
     };
 
     sessionVariables = {

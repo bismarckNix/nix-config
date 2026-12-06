@@ -15,18 +15,37 @@
         enabled = true;
       };
       bar = {
-        order = [ "top" "window-left" "window-right" ];
+        order = [
+          "top"
+          "window-left"
+          "window-right"
+        ];
         top = {
           background_opacity = 0.0;
           capsule = true;
           capsule_opacity = 0.7;
           capsule_radius = 3;
           center = [ "workspaces" ];
-          end = [ "tray" "printer" "status" "notifications" "clipboard" "spacer_long" "group:g3" "spacer_long" "group:g2" ];
+          end = [
+            "tray"
+            "printer"
+            "status"
+            "notifications"
+            "clipboard"
+            "spacer_long"
+            "group:g3"
+            "spacer_long"
+            "group:g2"
+          ];
           margin_ends = 0;
           radius = 0;
           shadow = false;
-          start = [ "group:g1" "spacer_long" "nix-monitor" "media" ];
+          start = [
+            "group:g1"
+            "spacer_long"
+            "nix-monitor"
+            "media"
+          ];
           dead_zone = {
             actions = {
               middle = "settings-toggle";
@@ -34,51 +53,73 @@
               scroll_up = "workspace-switch prev";
             };
           };
-          capsule_group = [ {
-            accordion = false;
-            accordion_direction = "end";
-            enabled = true;
-            fill = "surface_container";
-            id = "g1";
-            members = [ "launcher" "line" "date" "line" "clock" ];
-            opacity = 0.7;
-            padding = 8.0;
-            radius = 2.0;
-          } {
-            accordion = false;
-            accordion_direction = "end";
-            enabled = true;
-            fill = "surface_container";
-            id = "g2";
-            members = [ "control-center" "line" "session" ];
-            opacity = 0.7;
-            padding = 8.0;
-            radius = 3.0;
-          } {
-            accordion = false;
-            accordion_direction = "end";
-            enabled = true;
-            fill = "surface_container";
-            id = "g3";
-            members = [ "output_volume" "line" "input_volume" ];
-            opacity = 0.7;
-            padding = 8.0;
-            radius = 3.0;
-          } ];
+          capsule_group = [
+            {
+              accordion = false;
+              accordion_direction = "end";
+              enabled = true;
+              fill = "surface_container";
+              id = "g1";
+              members = [
+                "launcher"
+                "line"
+                "date"
+                "line"
+                "clock"
+              ];
+              opacity = 0.7;
+              padding = 8.0;
+              radius = 2.0;
+            }
+            {
+              accordion = false;
+              accordion_direction = "end";
+              enabled = true;
+              fill = "surface_container";
+              id = "g2";
+              members = [
+                "control-center"
+                "line"
+                "session"
+              ];
+              opacity = 0.7;
+              padding = 8.0;
+              radius = 3.0;
+            }
+            {
+              accordion = false;
+              accordion_direction = "end";
+              enabled = true;
+              fill = "surface_container";
+              id = "g3";
+              members = [
+                "output_volume"
+                "line"
+                "input_volume"
+              ];
+              opacity = 0.7;
+              padding = 8.0;
+              radius = 3.0;
+            }
+          ];
         };
         window-left = {
           auto_hide = true;
           background_opacity = 0.7;
-          center = [ "window-switch-left" "window-switch-left" "window-switch-left" ];
+          center = [
+            "window-switch-left"
+            "window-switch-left"
+            "window-switch-left"
+          ];
           enabled = true;
-          end = [  ];
+          end = [ ];
           position = "left";
           radius = 3;
           reserve_space = false;
           scale = 1.25;
           shadow = false;
           show_on_workspace_switch = false;
-          start = [  ];
+          start = [ ];
           thickness = 10;
           dead_zone = {
             actions = {
@@ -90,16 +131,20 @@
         window-right = {
           auto_hide = true;
           background_opacity = 0.7;
-          center = [ "window-switch-right" "window-switch-right" "window-switch-right" ];
+          center = [
+            "window-switch-right"
+            "window-switch-right"
+            "window-switch-right"
+          ];
           enabled = true;
-          end = [  ];
+          end = [ ];
           position = "right";
           radius = 3;
           reserve_space = false;
           scale = 1.25;
           shadow = false;
           show_on_workspace_switch = false;
-          start = [  ];
+          start = [ ];
           thickness = 10;
           dead_zone = {
             actions = {
@@ -127,19 +172,26 @@
         calendar = {
           show_week_numbers = true;
         };
-        shortcuts = [ {
-          type = "wifi";
-        } {
-          type = "caffeine";
-        } {
-          type = "nightlight";
-        } {
-          type = "notification";
-        } {
-          type = "power_profile";
-        } {
-          type = "weather";
-        } ];
+        shortcuts = [
+          {
+            type = "wifi";
+          }
+          {
+            type = "caffeine";
+          }
+          {
+            type = "nightlight";
+          }
+          {
+            type = "notification";
+          }
+          {
+            type = "power_profile";
+          }
+          {
+            type = "weather";
+          }
+        ];
       };
       desktop_widgets = {
         schema_version = 2;
@@ -183,7 +235,11 @@
         delay_ms = 600;
       };
       idle = {
-        behavior_order = [ "lock" "screen-off" "lock-and-suspend" ];
+        behavior_order = [
+          "lock"
+          "screen-off"
+          "lock-and-suspend"
+        ];
         behavior = {
           lock = {
             action = "lock";
@@ -262,16 +318,34 @@
       };
       plugins = {
         auto_update = "all";
-        enabled = [ "alexander/screen-toolkit" "andrewdems/printers" "aristides/udiskie" "arrifat346afs/systempulse" "avivbintangaringga/nix-monitor" "davemhammer/obsidian" "kjvdven/case-convert" "noctalia/kaomoji" "noctalia/mpvpaper" "noctalia/screen_recorder" "noctalia/wallhaven" "noctalia/wallpaper_depth" "yuuto/calculator" "weinguyen/shell-command" ];
-        source = [ {
-          kind = "git";
-          location = "https://github.com/noctalia-dev/official-plugins";
-          name = "official";
-        } {
-          kind = "git";
-          location = "https://github.com/noctalia-dev/community-plugins";
-          name = "community";
-        } ];
+        enabled = [
+          "alexander/screen-toolkit"
+          "andrewdems/printers"
+          "aristides/udiskie"
+          "arrifat346afs/systempulse"
+          "avivbintangaringga/nix-monitor"
+          "davemhammer/obsidian"
+          "kjvdven/case-convert"
+          "noctalia/kaomoji"
+          "noctalia/mpvpaper"
+          "noctalia/screen_recorder"
+          "noctalia/wallhaven"
+          "noctalia/wallpaper_depth"
+          "yuuto/calculator"
+          "weinguyen/shell-command"
+        ];
+        source = [
+          {
+            kind = "git";
+            location = "https://github.com/noctalia-dev/official-plugins";
+            name = "official";
+          }
+          {
+            kind = "git";
+            location = "https://github.com/noctalia-dev/community-plugins";
+            name = "community";
+          }
+        ];
       };
       shell = {
         button_borders = false;
@@ -318,37 +392,43 @@
           remember_last_region = true;
         };
         session = {
-          actions = [ {
-            action = "lock";
-            countdown_seconds = 3.0;
-            enabled = true;
-            shortcut = "1";
-            variant = "default";
-          } {
-            action = "logout";
-            countdown_seconds = 3.0;
-            enabled = true;
-            shortcut = "2";
-            variant = "default";
-          } {
-            action = "lock_and_suspend";
-            countdown_seconds = 3.0;
-            enabled = true;
-            shortcut = "3";
-            variant = "default";
-          } {
-            action = "reboot";
-            countdown_seconds = 3.0;
-            enabled = true;
-            shortcut = "4";
-            variant = "default";
-          } {
-            action = "shutdown";
-            countdown_seconds = 3.0;
-            enabled = true;
-            shortcut = "5";
-            variant = "destructive";
-          } ];
+          actions = [
+            {
+              action = "lock";
+              countdown_seconds = 3.0;
+              enabled = true;
+              shortcut = "1";
+              variant = "default";
+            }
+            {
+              action = "logout";
+              countdown_seconds = 3.0;
+              enabled = true;
+              shortcut = "2";
+              variant = "default";
+            }
+            {
+              action = "lock_and_suspend";
+              countdown_seconds = 3.0;
+              enabled = true;
+              shortcut = "3";
+              variant = "default";
+            }
+            {
+              action = "reboot";
+              countdown_seconds = 3.0;
+              enabled = true;
+              shortcut = "4";
+              variant = "default";
+            }
+            {
+              action = "shutdown";
+              countdown_seconds = 3.0;
+              enabled = true;
+              shortcut = "5";
+              variant = "destructive";
+            }
+          ];
         };
       };
       theme = {
@@ -358,8 +438,25 @@
         source = "wallpaper";
         wallpaper_scheme = "m3-fruit-salad";
         templates = {
-          builtin_ids = [ "btop" "cava" "kitty" "niri" "qt" "umbriel" ];
-          community_ids = [ "bat" "discord" "lazygit" "neovim" "pear-desktop" "steam" "telegram" "yazi" "vscode" ];
+          builtin_ids = [
+            "btop"
+            "cava"
+            "kitty"
+            "niri"
+            "qt"
+            "umbriel"
+          ];
+          community_ids = [
+            "bat"
+            "discord"
+            "lazygit"
+            "neovim"
+            "pear-desktop"
+            "steam"
+            "telegram"
+            "yazi"
+            "vscode"
+          ];
         };
       };
       wallpaper = {
@@ -465,6 +562,6 @@
           show_labels = false;
         };
       };
-		};
-	};
+    };
+  };
 }

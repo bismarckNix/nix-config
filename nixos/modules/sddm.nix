@@ -1,4 +1,5 @@
-{ pkgs, ... }: let
+{ pkgs, ... }:
+let
   sddm-lancer = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "sddm-lancer";
     version = "2.1.0";
@@ -8,7 +9,9 @@
       mkdir -p $out/share/sddm/themes
       cp -aR $src $out/share/sddm/themes/${pname}
     '';
-  }; in {
+  };
+in
+{
   services.displayManager = {
     defaultSession = "niri";
     sddm = {

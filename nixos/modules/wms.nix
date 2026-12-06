@@ -10,7 +10,7 @@
 
     umbriel.enable = true;
 
-    noctalia ={
+    noctalia = {
       enable = true;
       recommendedServices.enable = true;
     };

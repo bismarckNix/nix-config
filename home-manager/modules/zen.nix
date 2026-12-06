@@ -1,4 +1,4 @@
-{inputs, pkgs, ...}: {
+{ inputs, pkgs, ... }: {
   imports = [ inputs.zen-browser.homeModules.default ];
   programs.zen-browser = {
     enable = true;
@@ -25,7 +25,7 @@
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi";
           installation_mode = "force_installed";
         };
-        # Zen Internet 
+        # Zen Internet
         "{91aa3897-2634-4a8a-9092-279db23a7689}" = {
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/zen-internet/latest.xpi";
           installation_mode = "force_installed";
@@ -64,7 +64,7 @@
       };
     };
 
-    profiles.default ={
+    profiles.default = {
       mods = [
         "642854b5-88b4-4c40-b256-e035532109df" # Transparent Zen
         "906c6915-5677-48ff-9bfc-096a02a72379" # Floating Status Bar
@@ -78,8 +78,7 @@
         "privacy.fingerprintingProtection" = true;
         "privacy.fingerprintingProtection.pbmode" = true;
 
-        "privacy.fingerprintingProtection.overrides" =
-          "+AllTargets,-CSSPrefersColorScheme";
+        "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
 
         # Zen Zero
         "browser.tabs.allow_transparent_browser" = true;
@@ -217,27 +216,27 @@
         engines = {
           searxng = {
             name = "SearXNG";
-            urls = [{ template = "https://127.0.0.1:8888/search?q={searchTerms}"; }];
+            urls = [ { template = "https://127.0.0.1:8888/search?q={searchTerms}"; } ];
             icon = ../../src/assets/scalable/searxng.svg;
             definedAliases = [ "@sx" ];
           };
           brave = {
             name = "Brave";
-            urls = [{ template = "https://search.brave.com/search?q={searchTerms}"; }];
+            urls = [ { template = "https://search.brave.com/search?q={searchTerms}"; } ];
             icon = ../../src/assets/scalable/brave.svg;
-            definedAliases = ["@brave"];
+            definedAliases = [ "@brave" ];
           };
           mynixos = {
             name = "My NixOS";
-            urls = [{ template = "https://mynixos.com/search?q={searchTerms}"; }];
+            urls = [ { template = "https://mynixos.com/search?q={searchTerms}"; } ];
             icon = ../../src/assets/scalable/nixos.svg;
-            definedAliases = ["@nix"];
+            definedAliases = [ "@nix" ];
           };
           github = {
             name = "GitHub Search";
-            urls = [{ template = "https://github.com/search?q={searchTerms}"; }];
+            urls = [ { template = "https://github.com/search?q={searchTerms}"; } ];
             icon = ../../src/assets/scalable/github.svg;
-            definedAliases = ["@gh"];
+            definedAliases = [ "@gh" ];
           };
         };
       };

@@ -1,4 +1,12 @@
-{ homeStateVersion, inputs, pkgs, lib, user, ... }: {
+{
+  homeStateVersion,
+  inputs,
+  pkgs,
+  lib,
+  user,
+  ...
+}:
+{
   imports = [
     ./modules
     ./home-packages.nix
@@ -12,9 +20,12 @@
     stateVersion = homeStateVersion;
 
     sessionVariables = {
-      LD_LIBRARY_PATH = lib.makeLibraryPath (with pkgs; [
-        icu
-      ]);
+      LD_LIBRARY_PATH = lib.makeLibraryPath (
+        with pkgs;
+        [
+          icu
+        ]
+      );
     };
   };
 

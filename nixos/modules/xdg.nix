@@ -8,7 +8,10 @@
       ];
       config = {
         niri = {
-          default = [ "gnome" "gtk" ];
+          default = [
+            "gnome"
+            "gtk"
+          ];
           "org.freedesktop.impl.portal.FileChooser" = "termfilechooser";
         };
       };

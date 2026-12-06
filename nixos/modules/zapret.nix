@@ -2,15 +2,32 @@
 let
   domains = [
     # YouTube / YouTube Music
-    "youtube.com" "youtu.be" "googlevideo.com" "ytimg.com" "ggpht.com"
-    "youtubei.googleapis.com" "googleusercontent.com" "youtube-nocookie.com"
+    "youtube.com"
+    "youtu.be"
+    "googlevideo.com"
+    "ytimg.com"
+    "ggpht.com"
+    "youtubei.googleapis.com"
+    "googleusercontent.com"
+    "youtube-nocookie.com"
     # SoundCloud
-    "soundcloud.com" "sndcdn.com"
+    "soundcloud.com"
+    "sndcdn.com"
     # GitHub
-    "github.com" "githubusercontent.com" "githubassets.com" "github.io" "githubapp.com"
+    "github.com"
+    "githubusercontent.com"
+    "githubassets.com"
+    "github.io"
+    "githubapp.com"
     # Discord
-    "discord.com" "discord.gg" "discordapp.com" "discordapp.net"
-    "discord.media" "discordcdn.com" "discordstatic.com" "discord.gift"
+    "discord.com"
+    "discord.gg"
+    "discordapp.com"
+    "discordapp.net"
+    "discord.media"
+    "discordcdn.com"
+    "discordstatic.com"
+    "discord.gift"
   ];
 in
 {

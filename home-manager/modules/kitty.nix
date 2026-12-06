@@ -3,11 +3,11 @@
     enable = true;
 
     settings = {
-      font_family       = "Fira Code";
-      font_size         = 14.0;
-      bold_font         = "auto";
-      italic_font       = "auto";
-      bold_italic_font  = "auto";
+      font_family = "Fira Code";
+      font_size = 14.0;
+      bold_font = "auto";
+      italic_font = "auto";
+      bold_italic_font = "auto";
 
       cursor_trail = 1;
 

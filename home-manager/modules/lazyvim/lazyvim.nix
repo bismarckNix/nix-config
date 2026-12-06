@@ -36,7 +36,12 @@
       test.core.enable = true;
     };
 
-    extraPackages = with pkgs; [ curl nixd alejandra statix ];
+    extraPackages = with pkgs; [
+      curl
+      nixd
+      alejandra
+      statix
+    ];
 
     treesitterParsers = with pkgs.vimPlugins.nvim-treesitter-parsers; [
       git_config

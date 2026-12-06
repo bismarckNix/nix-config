@@ -15,10 +15,10 @@
     enable = true;
     settings = {
       include = {
-				files = [
-					"noctalia.toml"
-				];
-			};
+        files = [
+          "noctalia.toml"
+        ];
+      };
     };
   };
 }

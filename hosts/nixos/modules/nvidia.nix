@@ -1,5 +1,16 @@
-{ config, pkgs, lib, ... }: {
-  boot.initrd.kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" ];
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
+  boot.initrd.kernelModules = [
+    "nvidia"
+    "nvidia_modeset"
+    "nvidia_uvm"
+    "nvidia_drm"
+  ];
 
   hardware = {
     cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
@@ -11,7 +22,7 @@
     };
 
     nvidia = {
-      open = true; 
+      open = true;
       modesetting.enable = true;
       powerManagement.enable = true;
       package = config.boot.kernelPackages.nvidiaPackages.latest;

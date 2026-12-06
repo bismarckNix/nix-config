@@ -1,4 +1,5 @@
-{ pkgs, ... }: let
+{ pkgs, ... }:
+let
   hplipPatched = pkgs.hplip.overrideAttrs (old: {
     postInstall = (old.postInstall or "") + ''
       sed -i 's/URLopener/OpenerDirector/g' $out/share/hplip/base/device.py
@@ -14,7 +15,8 @@
       })
     ];
   });
-in {
+in
+{
   services = {
     avahi = {
       enable = true;
@@ -28,6 +30,7 @@ in {
     };
   };
 
-  systemd.services.avahi-daemon.serviceConfig.ExecStartPre = "+/run/current-system/sw/bin/rm -f /run/avahi-daemon/pid";
+  systemd.services.avahi-daemon.serviceConfig.ExecStartPre =
+    "+/run/current-system/sw/bin/rm -f /run/avahi-daemon/pid";
   environment.systemPackages = [ hplipPatched ];
 }

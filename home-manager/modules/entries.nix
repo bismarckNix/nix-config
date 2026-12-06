@@ -10,7 +10,13 @@
       comment = "Music for the Shell";
       exec = "kitty --class kew kew %F";
       icon = "kew";
-      categories = [ "Audio" "Music" "Player" "AudioVideo" "ConsoleOnly" ];
+      categories = [
+        "Audio"
+        "Music"
+        "Player"
+        "AudioVideo"
+        "ConsoleOnly"
+      ];
     };
     nvim = {
       name = "LazyVim";
@@ -19,7 +25,10 @@
       exec = "kitty --class lazyvim nvim %F";
       icon = "${config.xdg.dataHome}/icons/lazyvim.svg";
       terminal = false;
-      categories = [ "Development" "TextEditor" ];
+      categories = [
+        "Development"
+        "TextEditor"
+      ];
       mimeType = [
         "text/english"
         "text/plain"
@@ -46,7 +55,12 @@
       exec = "kitty --class yazi yazi %f";
       type = "Application";
       mimeType = [ "inode/directory" ];
-      categories = [ "System" "FileManager" "FileTools" "ConsoleOnly" ];
+      categories = [
+        "System"
+        "FileManager"
+        "FileTools"
+        "ConsoleOnly"
+      ];
     };
   };
 }

@@ -1,4 +1,10 @@
-{ pkgs, stateVersion, hostname, ... }: {
+{
+  pkgs,
+  stateVersion,
+  hostname,
+  ...
+}:
+{
   imports = [
     ./modules
     ./hardware-configuration.nix

@@ -1,4 +1,5 @@
-{ inputs, pkgs, ... }: let
+{ inputs, pkgs, ... }:
+let
   lmmx3 = pkgs.fetchFromGitHub {
     owner = "Yulljie";
     repo = "LMMX3";
@@ -12,10 +13,12 @@
       soundfont-fluid
       soundfont-arachno
     ];
-  }; in {
+  };
+in
+{
   home.packages = with pkgs; [
 
-    # Terminal stuff
+    # Terminal
     asciiquarium
     cmatrix
     lavat
@@ -36,16 +39,32 @@
     # Browsers
     tor-browser
 
-    # Messengers
+    # Media
+    kew
+    loupe
+    vlc
+
+    # Community
     ayugram-desktop
     discordo
     telegram-desktop
+    tutanota-desktop
 
-    # Work
+    # Development
+    gcc
+    gnumake
+    mise
+    nodejs
+    python3
+    rustup
+    uv
+    vscodium
+
+    #Creative
     ardour
     darktable
     gimp3
-    gnumake
+    inkscape
     (pkgs.symlinkJoin {
       name = "krita-wayland";
       paths = [ pkgs.krita ];
@@ -55,19 +74,12 @@
           --set-default QT_QPA_PLATFORM wayland
       '';
     })
-    inkscape
     kdePackages.kdenlive
-    libreoffice
     lmms-full
-    mise
-    nodejs
+
+    # Productivity
+    libreoffice
     obsidian
-    python3
-    rustup
-    tutanota-desktop
-    uv
-    vlc
-    vscodium
 
     # Games
     lutris
@@ -100,7 +112,6 @@
     brightnessctl
     cacert
     ddcutil
-    gcc
     glib
     gpu-screen-recorder
     grim
@@ -109,11 +120,13 @@
     jq
     kdePackages.qt6ct
     mpvpaper
+    nixfmt-tree
     pciutils
     poppler-utils
     resvg
     slurp
     sshfs
+    system-config-printer
     translate-shell
     wl-clipboard
     wl-screenrec
@@ -132,17 +145,15 @@
 
     # Other
     keepassxc
-    kew
-    loupe
     nicotine-plus
     pear-desktop
     smassh
-    system-config-printer
     (inputs.riff.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      installPhase = builtins.replaceStrings
-        [ "--add-flags $out/share/riff/package.json" ]
-        [ "--add-flags $out/share/riff" ]
-        old.installPhase;
+      installPhase =
+        builtins.replaceStrings
+          [ "--add-flags $out/share/riff/package.json" ]
+          [ "--add-flags $out/share/riff" ]
+          old.installPhase;
     }))
   ];
 

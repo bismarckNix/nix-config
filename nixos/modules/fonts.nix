@@ -1,4 +1,10 @@
-{ config, pkgs, user, ... }: {
+{
+  config,
+  pkgs,
+  user,
+  ...
+}:
+{
   fonts = {
     enableDefaultPackages = true;
     packages = with pkgs; [
@@ -29,9 +35,9 @@
     ];
     fontconfig.defaultFonts = {
       sansSerif = [ "Noto Sans" ];
-      serif     = [ "Noto Serif" ];
+      serif = [ "Noto Serif" ];
       monospace = [ "Noto Sans Mono" ];
-      emoji     = [ "Noto Color Emoji" ];
+      emoji = [ "Noto Color Emoji" ];
     };
   };
 }
